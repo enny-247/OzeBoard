@@ -1,0 +1,16 @@
+#   Dependencies (never commit these)
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+
+# Environment variables & serets
+.env
+.env.local
+
+# IDE & OS Configuration
+.vscode/
+.DS_Store
+Thumbs.db

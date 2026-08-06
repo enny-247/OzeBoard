@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oze Board - Workspace</title>
+  <link rel="stylesheet" href="dist/tailwind.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header Banner -->
+  <header class="app-header">
+    <div class="header-brand">
+      <span class="logo-icon">📋</span>
+      <div>
+        <h1>Oze Board</h1>
+        <p class="user-greeting">Welcome, <span id="user-display-name">User</span> !</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle-btn" class="btn btn-secondary" aria-label="Toggle Theme">
+        🌙 Dark Mode
+      </button>   <!-- Inside <header class="app-header"> -> <div class="header-actions"> -->
+<button id="view-toggle-btn" class="btn btn-secondary">📅 Calendar View</button>
+      <button id="open-add-task-btn" class="btn btn-primary">
+        ➕ Add Task
+      </button>
+
+
+<!-- Inside <header class="app-header"> -> <div class="header-actions"> -->
+<div class="notification-wrapper">
+  <button id="notification-btn" class="btn-icon notification-btn" title="Notifications" aria-label="Notifications">
+    🔔
+    <span id="notification-dot" class="notification-dot hidden"></span>
+  </button>
+
+  <!-- Notification Dropdown / Slide-out Panel -->
+  <div id="notification-panel" class="notification-panel hidden">
+    <div class="notification-header">
+      <h3>Notifications</h3>
+      <button id="close-notification-btn" class="btn-icon">&times;</button>
+    </div>
+    <div id="notification-list" class="notification-list">
+      <!-- Items dynamically populated via JS -->
+    </div>
+  </div>
+</div>
+
+
+      <button id="logout-btn" class="btn btn-secondary" title="Sign out of workspace">
+        🚪 Logout
+      </button>
+
+
+
+
+<!-- Clear All Tasks Button in Header or Settings Area -->
+<button id="clear-all-btn" class="btn btn-danger">🗑️ Clear All Tasks</button>
+
+
+
+
+    </div>
+  </header>
+
+  <!-- Controls Bar: Search, Filter, Dashboard Metrics -->
+  <section class="controls-bar">
+    <div class="search-filter-group">
+      <div class="input-wrapper">
+        <input type="text" id="search-input" placeholder="Search tasks by title..." />
+      </div>
+      <div class="select-wrapper">
+        <select id="priority-filter">
+          <option value="all">All Priorities</option>
+          <option value="Low">Low Priority</option>
+          <option value="Medium">Medium Priority</option>
+          <option value="High">High Priority</option>
+        </select>
+      </div>
+    </div>
+    <div class="stats-group">
+      <div class="stat-badge">
+        <span>Progress:</span>
+        <strong id="completion-stats">0 / 0 Completed (0%)</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Board Container (Responsive Columns Grid) -->
+  <main class="board-container">
+    <!-- To Do Column -->
+    <div class="column" data-status="todo">
+      <div class="column-header">
+        <div class="column-title-group">
+          <span class="status-indicator todo-indicator"></span>
+          <h2>To Do</h2>
+        </div>
+        <span class="task-count" id="count-todo">0</span>
+      </div>
+      <div class="task-list" id="list-todo" data-status="todo">
+        <!-- Task cards render dynamically -->
+      </div>
+    </div>
+
+    <!-- In Progress Column -->
+    <div class="column" data-status="in-progress">
+      <div class="column-header">
+        <div class="column-title-group">
+          <span class="status-indicator in-progress-indicator"></span>
+          <h2>In Progress</h2>
+        </div>
+        <span class="task-count" id="count-in-progress">0</span>
+      </div>
+      <div class="task-list" id="list-in-progress" data-status="in-progress">
+        <!-- Task cards render dynamically -->
+      </div>
+    </div>
+
+    <!-- Completed Column -->
+    <div class="column" data-status="completed">
+      <div class="column-header">
+        <div class="column-title-group">
+          <span class="status-indicator completed-indicator"></span>
+          <h2>Completed</h2>
+        </div>
+        <span class="task-count" id="count-completed">0</span>
+      </div>
+      <div class="task-list" id="list-completed" data-status="completed">
+        <!-- Task cards render dynamically -->
+      </div>
+    </div>
+  </main>
+
+
+
+<!-- Main Dashboard Layout -->
+<main class="board-container" id="kanban-view-container">
+  <!-- Your 3 Kanban columns live here -->
+</main>
+
+<!-- Hidden Calendar View Container -->
+<main class="calendar-container hidden" id="calendar-view-container"></main>
+
+
+
+
+  <!-- Add / Edit Task Modal Overlay -->
+  <div class="modal-overlay hidden" id="task-modal">
+    <div class="modal-content" role="dialog" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Create New Task</h3>
+        <button class="close-modal-btn" id="close-modal-btn">&times;</button>
+      </div>
+      <form id="task-form">
+
+
+
+
+
+<div class="form-row">
+  <div class="form-group">
+    <label for="task-priority-input">Priority</label>
+    <select id="task-priority-input">
+      <option value="Low">Low</option>
+      <option value="Medium" selected>Medium</option>
+      <option value="High">High</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="task-status-input">Status</label>
+    <select id="task-status-input">
+      <option value="todo">To Do</option>
+      <option value="in-progress">In Progress</option>
+      <option value="completed">Completed</option>
+    </select>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="form-group">
+    <label for="task-label-input">Label / Tag</label>
+    <input type="text" id="task-label-input" placeholder="e.g. Frontend, Design, Bug" />
+  </div>
+
+  <div class="form-group">
+    <label for="task-date-input">Due Date</label>
+    <input type="date" id="task-date-input" />
+  </div>
+</div>
+
+
+
+
+
+
+<!-- Inside your Task Modal Form (<form id="task-form">) -->
+<div class="form-group">
+  <label for="task-file">Attachment (Image or Document)</label>
+  <input type="file" id="task-file" accept="image/*,.pdf,.txt,.doc,.docx" />
+  <div id="file-preview-container" class="file-preview-container hidden"></div>
+</div>
+
+
+
+
+
+        <input type="hidden" id="task-id-input" value="" />
+        
+        <div class="form-group">
+          <label for="task-title-input">Task Title *</label>
+          <input type="text" id="task-title-input" required placeholder="e.g. Build Modal Window" />
+        </div>
+
+        <div class="form-group">
+          <label for="task-desc-input">Description</label>
+          <textarea id="task-desc-input" rows="3" placeholder="Brief details about this task..."></textarea>
+        </div>
+
+       
+         
+
+       
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-task-btn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
