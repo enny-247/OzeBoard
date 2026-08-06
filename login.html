@@ -63,35 +63,27 @@
         <img src="assests/pp-removebg-preview.png" alt="Oze Board illustration" class="hero-image" />
       </section>
 
+      <!-- Sign Up Form Section -->
+      <form action="form" class="form1" id="signup-form">
+        <p id="p1">SIGN UP</p>
+        <span id="p2">Provide your credentials to create an account</span>
 
+        <div>
+          <label for="signup-fullname">Full Name or Username</label> <br>
+          <input type="text" id="signup-fullname" class="form-input" placeholder="Alex Iwobi"> <br>
 
+          <label for="signup-email">Email Address</label> <br>
+          <input type="email" id="signup-email" class="form-input" placeholder="@iwobialex">
+        </div>
 
- <form action="form" class="form1">
-          <p id="p1">SIGN UP</p>
-          <span id="p2">Provide your credentials to create an account</span>
+        <label for="input3" id="label3">Password</label>
+        <input type="password" class="form-input" id="input3">
 
-          <div>
-            <label for="">Full Name or Username</label> <br>
-            <input type="text" class="form-input" placeholder="Alex Iwobi"> <br>
-
-
-            <label for="">Email Address</label> <br>
-            <input type="email" class="form-input" placeholder="@iwobialex">
-          </div>
-
-          <label for="" id="label3">Password</label>
-          <input type="password" class="form-input" id="input3">
-
-           <button type="submit" class="submit-btn1" id="bt1">
-              Join Community →
-            </button>
-            <span id="p3">Already have an account? <a href="">Sign In</a></span>
-        </form>
-
-
-
-
-
+        <button type="submit" class="submit-btn1" id="signup-submit-btn">
+          Join Community →
+        </button>
+        <span id="p3">Already have an account? <a href="#login-form" id="goto-login-link">Sign In</a></span>
+      </form>
 
       <!-- Mid Section Description -->
       <div id="w6" class="board-info">
@@ -104,24 +96,22 @@
 
       <!-- Login Form Section -->
       <section class="login-section">
-        <form action="form" class="form">
+        <form action="form" class="form" id="login-form">
           <p id="p1">WELCOME</p>
           <span id="p2">Enter your Username and email to log In</span>
 
           <div>
-            <label for="">Full Name or Username</label> <br>
-            <input type="text" class="form-input" placeholder="Alex Iwobi"> <br>
+            <label for="signin-fullname">Full Name or Username</label> <br>
+            <input type="text" id="signin-fullname" class="form-input" placeholder="Alex Iwobi"> <br>
 
-
-            <label for="">Email Address</label> <br>
+            <label for="input4">Email Address</label> <br>
             <input type="email" class="form-input" placeholder="@iwobialex" id="input4">
           </div>
 
-
-           <button type="submit" class="submit-btn" id="bt1">
-              Enter Workspace →
-            </button>
-            <span id="p3">You do not have an account? <a href="">Sign Up</a></span>
+          <button type="submit" class="submit-btn" id="bt1">
+            Enter Workspace →
+          </button>
+          <span id="p3">You do not have an account? <a href="#signup-form" id="goto-signup-link">Sign Up</a></span>
         </form>
       </section>
 

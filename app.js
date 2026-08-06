@@ -601,130 +601,170 @@ document.addEventListener("DOMContentLoaded", () => {
   loadTasksState();
   renderBoard();
 
-  // Check user auth state from localStorage
+  // Retrieve existing user registration & active session
   const savedUser = JSON.parse(localStorage.getItem(AUTH_KEY));
 
-  // Detect which page we are on based on existing DOM elements
+  // Detect DOM elements
+  const signupForm = document.getElementById("signup-form");
   const loginForm = document.getElementById("login-form");
   const userDisplayName = document.getElementById("user-display-name");
 
   // ------------------------------------------------------------------------
-  // 1. LOGIN PAGE LOGIC
+  // 1. SIGN UP FORM LOGIC
+  // ------------------------------------------------------------------------
+  if (signupForm) {
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("signup-fullname").value.trim();
+      const email = document.getElementById("signup-email").value.trim();
+      const password = document.getElementById("input3").value.trim();
+
+      if (!name || !email || !password) {
+        alert("Please fill in all details (Name, Email, and Password) to sign up.");
+        return;
+      }
+
+      // Save user credentials to LocalStorage
+      const userData = { name, email, password };
+      localStorage.setItem(AUTH_KEY, JSON.stringify(userData));
+
+      alert("Sign up successful! Please sign in to enter your workspace.");
+
+      // Smooth scroll focus to Sign In section
+      if (loginForm) {
+        loginForm.scrollIntoView({ behavior: "smooth" });
+        document.getElementById("signin-fullname").focus();
+      }
+    });
+  }
+
+  
+
+  
+
+// ------------------------------------------------------------------------
+  // 2. SIGN IN (WELCOME) FORM LOGIC
   // ------------------------------------------------------------------------
   if (loginForm) {
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
 
-      const userNameInput = document.getElementById("user-name-input").value.trim();
-      const userEmailInput = document.getElementById("user-email-input").value.trim();
+      const nameInput = document.getElementById("signin-fullname").value.trim();
+      const emailInput = document.getElementById("input4").value.trim();
 
-      if (!userNameInput) {
-        alert("Please enter your name to proceed.");
+      if (!nameInput || !emailInput) {
+        alert("Please provide both your name and email to log in.");
         return;
       }
 
-      // Save user session to localStorage
-      const userData = {
-        name: userNameInput,
-        email: userEmailInput,
-        loggedInAt: new Date().toISOString()
-      };
+      // Read fresh user state directly from localStorage at the moment of log in
+      const currentSavedUser = JSON.parse(localStorage.getItem(AUTH_KEY));
 
-      localStorage.setItem(AUTH_KEY, JSON.stringify(userData));
+      // Verify registration state from LocalStorage
+      if (!currentSavedUser) {
+        alert("Account not found. Please sign up first before signing in.");
+        if (signupForm) {
+          signupForm.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("signup-fullname").focus();
+        }
+        return;
+      }
 
-      // Redirect immediately to the dashboard
-      window.location.href = "index.html";
+      // Validate submitted credentials against registered data
+      if (
+        currentSavedUser.name.toLowerCase() === nameInput.toLowerCase() &&
+        currentSavedUser.email.toLowerCase() === emailInput.toLowerCase()
+      ) {
+        // Save current active session
+        currentSavedUser.loggedInAt = new Date().toISOString();
+        localStorage.setItem(AUTH_KEY, JSON.stringify(currentSavedUser));
+
+        // Direct user to main dashboard page
+        window.location.href = "index.html";
+      } else {
+        alert("Incorrect Name or Email. Please check your credentials or Sign Up.");
+      }
     });
 
-    return; // Exit script since we are on the login page
+    // Handle form toggle navigation links
+    const gotoSignup = document.getElementById("goto-signup-link");
+    const gotoLogin = document.getElementById("goto-login-link");
+
+    if (gotoSignup && signupForm) {
+      gotoSignup.addEventListener("click", (e) => {
+        e.preventDefault();
+        signupForm.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    if (gotoLogin && loginForm) {
+      gotoLogin.addEventListener("click", (e) => {
+        e.preventDefault();
+        loginForm.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    return; // Stop execution if running on login page
   }
 
+
+
+
+
+
   // ------------------------------------------------------------------------
-  // 2. DASHBOARD PAGE LOGIC (index.html)
+  // 3. DASHBOARD PAGE LOGIC (index.html)
   // ------------------------------------------------------------------------
   if (userDisplayName) {
-    // Auth Guard: If no logged-in user exists, send back to login.html
+    // Auth Guard: Direct user to sign in if no valid active session exists
     if (!savedUser || !savedUser.name) {
       window.location.href = "login.html";
       return;
     }
 
-    // Display logged-in user's name
+    // Display logged-in user's name on dashboard header
     userDisplayName.textContent = savedUser.name;
 
-
-
-
-
-// ----------------------------------------------------------------------
-// CLEAR ALL TASKS HANDLER
-// ----------------------------------------------------------------------
-const clearAllBtn = document.getElementById("clear-all-btn");
-
-if (clearAllBtn) {
-  clearAllBtn.addEventListener("click", () => {
-    const confirmed = confirm("⚠️ Are you sure you want to delete ALL tasks? This action cannot be undone.");
-    if (confirmed) {
-      boardTasks = [];
-      saveTasksState();
-      renderBoard();
-      updateNotificationCenter();
-      showToastNotification("🗑️ All tasks have been cleared.");
+    // Clear All Tasks Handler
+    const clearAllBtn = document.getElementById("clear-all-btn");
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener("click", () => {
+        if (confirm("⚠️ Are you sure you want to delete ALL tasks? This action cannot be undone.")) {
+          boardTasks = [];
+          saveTasksState();
+          renderBoard();
+          updateNotificationCenter();
+          showToastNotification("🗑️ All tasks have been cleared.");
+        }
+      });
     }
-  });
-}
 
+    // View Toggle Handler (Kanban vs Calendar)
+    const viewToggleBtn = document.getElementById("view-toggle-btn");
+    const kanbanContainer = document.getElementById("kanban-view-container");
+    const calendarContainer = document.getElementById("calendar-view-container");
+    let currentView = "kanban";
 
-
-
-
-
-
-// ----------------------------------------------------------------------
-// KANBAN VS CALENDAR VIEW TOGGLE HANDLER
-// ----------------------------------------------------------------------
-const viewToggleBtn = document.getElementById("view-toggle-btn");
-const kanbanContainer = document.getElementById("kanban-view-container");
-const calendarContainer = document.getElementById("calendar-view-container");
-
-let currentView = "kanban"; // "kanban" | "calendar"
-
-if (viewToggleBtn && kanbanContainer && calendarContainer) {
-  viewToggleBtn.addEventListener("click", () => {
-    if (currentView === "kanban") {
-      // Switch to Calendar View
-      currentView = "calendar";
-      kanbanContainer.classList.add("hidden");
-      calendarContainer.classList.remove("hidden");
-      viewToggleBtn.textContent = "📋 OZEBoard View";
-      
-      // Render updated calendar content
-      renderCalendarView();
-    } else {
-      // Switch back to Kanban View
-      currentView = "kanban";
-      calendarContainer.classList.add("hidden");
-      kanbanContainer.classList.remove("hidden");
-      viewToggleBtn.textContent = "📅 Calendar View";
-      
-      // Re-render Kanban board
-      renderBoard();
+    if (viewToggleBtn && kanbanContainer && calendarContainer) {
+      viewToggleBtn.addEventListener("click", () => {
+        if (currentView === "kanban") {
+          currentView = "calendar";
+          kanbanContainer.classList.add("hidden");
+          calendarContainer.classList.remove("hidden");
+          viewToggleBtn.textContent = "📋 OZEBoard View";
+          renderCalendarView();
+        } else {
+          currentView = "kanban";
+          calendarContainer.classList.add("hidden");
+          kanbanContainer.classList.remove("hidden");
+          viewToggleBtn.textContent = "📅 Calendar View";
+          renderBoard();
+        }
+      });
     }
-  });
-}
 
-
-
-
-
-
-    
-
-    // Initialize & load state engine
-    loadTasksState();
-    console.log("State engine loaded. Current tasks count:", boardTasks.length);
-
-    // Logout button handler
+    // Logout Handler
     const logoutBtn = document.getElementById("logout-btn");
     if (logoutBtn) {
       logoutBtn.addEventListener("click", () => {
@@ -733,7 +773,7 @@ if (viewToggleBtn && kanbanContainer && calendarContainer) {
       });
     }
 
-    // Modal & Theme Handlers
+    // Modal & Task Handlers
     const openModalBtn = document.getElementById("open-add-task-btn");
     const closeModalBtn = document.getElementById("close-modal-btn");
     const cancelModalBtn = document.getElementById("cancel-modal-btn");
@@ -779,9 +819,6 @@ if (viewToggleBtn && kanbanContainer && calendarContainer) {
       });
     }
 
-    // ----------------------------------------------------------------------
-    // SUBMIT HANDLER: CREATE / UPDATE TASK
-    // ----------------------------------------------------------------------
     if (taskForm) {
       taskForm.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -811,10 +848,8 @@ if (viewToggleBtn && kanbanContainer && calendarContainer) {
         };
 
         if (taskId) {
-          // Update existing task
           updateTaskById(taskId, taskData);
         } else {
-          // Add new task
           addNewTask(taskData);
         }
 
@@ -823,9 +858,6 @@ if (viewToggleBtn && kanbanContainer && calendarContainer) {
       });
     }
 
-    // ----------------------------------------------------------------------
-    // EVENT DELEGATION: EDIT & DELETE BUTTONS ON CARDS
-    // ----------------------------------------------------------------------
     if (boardContainer) {
       boardContainer.addEventListener("click", (e) => {
         const editBtn = e.target.closest(".btn-edit");
@@ -859,29 +891,19 @@ if (viewToggleBtn && kanbanContainer && calendarContainer) {
       });
     }
 
-
-
-
-
-
-// ----------------------------------------------------------------------
-    // NOTIFICATION CENTER EVENT LISTENERS
-    // ----------------------------------------------------------------------
+    // Notifications & Filters
     const notificationBtn = document.getElementById("notification-btn");
     const notificationPanel = document.getElementById("notification-panel");
     const closeNotificationBtn = document.getElementById("close-notification-btn");
 
-    // Initialize notification counts
     updateNotificationCenter();
 
     if (notificationBtn && notificationPanel) {
       notificationBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const isHidden = notificationPanel.classList.contains("hidden");
-
-        if (isHidden) {
+        if (notificationPanel.classList.contains("hidden")) {
           notificationPanel.classList.remove("hidden");
-          markNotificationsAsSeen(); // Red dot vanishes when panel opens
+          markNotificationsAsSeen();
         } else {
           notificationPanel.classList.add("hidden");
         }
@@ -894,7 +916,6 @@ if (viewToggleBtn && kanbanContainer && calendarContainer) {
       });
     }
 
-    // Close panel on clicking outside
     document.addEventListener("click", (e) => {
       if (
         notificationPanel &&
@@ -906,38 +927,15 @@ if (viewToggleBtn && kanbanContainer && calendarContainer) {
       }
     });
 
-
-
-
-
-
-
-
-
-// ----------------------------------------------------------------------
-    // SEARCH & PRIORITY FILTER EVENT LISTENERS
-    // ----------------------------------------------------------------------
     const searchInput = document.getElementById("search-input");
     const priorityFilter = document.getElementById("priority-filter");
 
-    if (searchInput) {
-      searchInput.addEventListener("input", () => {
-        renderBoard();
-      });
-    }
-
-    if (priorityFilter) {
-      priorityFilter.addEventListener("change", () => {
-        renderBoard();
-      });
-    }
-
-    
-
-
-    console.log(`Oze Board active for user: ${savedUser.name}`);
+    if (searchInput) searchInput.addEventListener("input", () => renderBoard());
+    if (priorityFilter) priorityFilter.addEventListener("change", () => renderBoard());
   }
 });
+
+    console.log(`Oze Board active for user: ${savedUser.name}`);
 
 
 
