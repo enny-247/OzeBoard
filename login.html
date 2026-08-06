@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="login.css"/>
   <meta charset="UTF-8" />  
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign In - Oze Board</title>
-  <link rel="stylesheet" href="dist/tailwind.css?v=1" />
-  <link rel="stylesheet" href="login.css?v=1" />
+  <link rel="stylesheet" href="login.css?v=2" />
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800 px-3 sm:px-6 lg:px-10">
-  <nav class="navbar border-b border-slate-200 bg-white/95 backdrop-blur">
+<body>
+
+  <nav class="navbar">
     <div class="nav-brand">
-      <span id="w" class="text-[0.75rem] font-bold uppercase tracking-[0.3em] text-blue-700">Atlassian</span>
-      <p id="w1" class="text-xl font-bold text-teal-600">OZE BOARD</p>
+      <span id="w" class="brand-subtext">Atlassian</span>
+      <p id="w1" class="brand-title">OZE BOARD</p>
     </div>
 
     <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox" />
@@ -25,213 +24,199 @@
 
     <div class="nav-menu">
       <ul id="ul1">
-        <li class="cursor-pointer text-slate-700 transition hover:text-blue-600">Features</li>
-        <li class="cursor-pointer text-slate-700 transition hover:text-blue-600">Solutions</li>
-        <li class="cursor-pointer text-slate-700 transition hover:text-blue-600">Plans</li>
-        <li class="cursor-pointer text-slate-700 transition hover:text-blue-600">Pricing</li>
-        <li id="w2" class="cursor-pointer text-slate-700 transition hover:text-blue-600">Resources</li>
-        <li class="cursor-pointer text-slate-700 transition hover:text-blue-600">Log in</li>
-        <li id="get" class="inline-flex cursor-pointer w-35 h-10 rounded-2xl justify-center items-center bg-teal-600 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-blue-700 ">Get OZE for free</li>
+        <li class="nav-link">Features</li>
+        <li class="nav-link">Solutions</li>
+        <li class="nav-link">Plans</li>
+        <li class="nav-link">Pricing</li>
+        <li id="w2" class="nav-link">Resources</li>
+        <li class="nav-link">Log in</li>
+        <li id="get" class="btn-cta">Get OZE for free</li>
       </ul>
     </div>
   </nav>
 
-  <main class="mx-auto flex min-h-[calc(100vh-80px)] w-full max-w-8xl px-2 py-4 sm:px-6 lg:px-8 p-20">
-    <div class="login-container w-full overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-[0_25px_60px_-20px_rgba(15,23,42,0.35)] " id="pc2">
-      <section class="flex  justify-between bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 p-8 text-white sm:p-10 lg:p-12 ml-20 lg:p-10" >
-        <div>
-          <div class="mb-6 flex items-center gap-3 " id="pc2a">
-            <span class="rounded-2xl bg-white/15 p-3 text-2xl ">📋</span>
+  <main class="main-wrapper">
+    <div class="login-container" id="pc2">
+      
+      <!-- Hero Banner Section -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <div class="hero-badge" id="pc2a">
+            <span class="badge-icon">📋</span>
             <div>
-              <h1 class="text-2xl font-semibold">Oze Board</h1>
-              <p class="text-sm text-slate-300">Plan work. Track progress. Finish faster.</p>
+              <h1 class="hero-title">Oze Board</h1>
+              <p class="hero-subtitle">Plan work. Track progress. Finish faster.</p>
             </div>
           </div>
 
-          <p class="mb-20 text-lg leading-8 text-slate-200 lg:font-semibold lg:text-3xl leading-relaxed ml-20" id="w4">
-            Organize your to-dos, move work between <br>stages,  and keep your team aligned in a calm <br> modern workspace.
-          </p> <br><br> <br> <br>
+          <p class="hero-text" id="w4">
+            Organize your to-dos, move work between <br>stages, and keep your team aligned in a calm <br> modern workspace.
+          </p>
 
-          <div class="flex flex-wrap gap-3 mt-4 " id="w5">
-            <span class="rounded-full border border-white/20 bg-white/10 px-3 py-2 text-sm">⚡ Drag & drop</span>
-            <span class="rounded-full border border-white/20 bg-white/10 px-3 py-2 text-sm">💾 Auto-saved locally</span>
-            <span class="rounded-full border border-white/20 bg-white/10 px-3 py-2 text-sm">🌙 Light & dark mode</span>
+          <div class="feature-pills-container" id="w5">
+            <span class="pill-badge">⚡ Drag & drop</span>
+            <span class="pill-badge">💾 Auto-saved locally</span>
+            <span class="pill-badge">🌙 Light & dark mode</span>
           </div>
         </div>
 
-        <img src="assests/pp-removebg-preview.png" alt="Oze Board illustration" class="mt-8 hidden w-full max-w-sm rounded-2xl bg-white/10 p-4 lg:block" />
+        <img src="assests/pp-removebg-preview.png" alt="Oze Board illustration" class="hero-image" />
       </section>
 
 
-      <div class="ml-20" id="w6">
-        <p class="text-2xl font-semibold">OZE 001</p>
 
-        <p class="leading-relaxed font-semibold">Stay organized and efficient with Inbox, Boards, and Planner. 
- Every <br> to-do, idea, or responsibility—no matter how small—finds its place, <br> keeping you at the top of your game.</p>
+
+ <form action="form" class="form1">
+          <p id="p1">SIGN UP</p>
+          <span id="p2">Provide your credentials to create an account</span>
+
+          <div>
+            <label for="">Full Name or Username</label> <br>
+            <input type="text" class="form-input" placeholder="Alex Iwobi"> <br>
+
+
+            <label for="">Email Address</label> <br>
+            <input type="email" class="form-input" placeholder="@iwobialex">
+          </div>
+
+          <label for="" id="label3">Password</label>
+          <input type="password" class="form-input" id="input3">
+
+           <button type="submit" class="submit-btn1" id="bt1">
+              Join Community →
+            </button>
+            <span id="p3">Already have an account? <a href="">Sign In</a></span>
+        </form>
+
+
+
+
+
+
+      <!-- Mid Section Description -->
+      <div id="w6" class="board-info">
+        <p class="board-heading" id="oze">OZE 001</p>
+        <p class="board-desc">
+          Stay organized and efficient with Inbox, Boards, and Planner. 
+          Every <br> to-do, idea, or responsibility—no matter how small—finds its place, <br> keeping you at the top of your game.
+        </p>
       </div>
 
-      <section class="border-l border-slate-200 bg-slate-50/70 p-8 sm:p-10 lg:p-12">
-        <div class="mx-auto max-w-md leading-6" id="pc3">
-          <div class="mb-8">
-            <p class="md:text-2xl font-semibold uppercase tracking-[0.25em] text-blue-600">Welcome back</p>
-            <h2 class="mt-2 text-3xl font-semibold text-slate-900">Open your workspace</h2>
-            <p class="mt-2 text-sm text-blue-600">Enter your details to continue to Oze Board.</p>
+      <!-- Login Form Section -->
+      <section class="login-section">
+        <form action="form" class="form">
+          <p id="p1">WELCOME</p>
+          <span id="p2">Enter your Username and email to log In</span>
+
+          <div>
+            <label for="">Full Name or Username</label> <br>
+            <input type="text" class="form-input" placeholder="Alex Iwobi"> <br>
+
+
+            <label for="">Email Address</label> <br>
+            <input type="email" class="form-input" placeholder="@iwobialex" id="input4">
           </div>
 
-          <form id="login-form" class="space-y-5">
-            <div>
-              <label for="user-name-input" class="mb-2 block text-sm font-medium text-blue-600">Full Name or Username </label>
-              <input type="text" id="user-name-input" required placeholder="e.g. Alex Johnson" autocomplete="name" class="w-80 h-10 rounded-[8px] border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200" />
-            </div>
 
-            <div>
-              <label for="user-email-input" class="mb-2 block text-sm font-medium text-blue-600 ">Email Address</label>
-              <input type="email" id="user-email-input" placeholder="alex@example.com" autocomplete="email" class="w-80 h-10 rounded-[8px] border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200" />
-            </div>
-
-            <button  type="submit" class="md:w-60 md:h-10  md:flex md:justify-centre md:items-centre rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700" id="bt1">
+           <button type="submit" class="submit-btn" id="bt1">
               Enter Workspace →
             </button>
-          </form>
-        </div>
+            <span id="p3">You do not have an account? <a href="">Sign Up</a></span>
+        </form>
       </section>
+
     </div>
   </main>
 
+  <!-- Desktop & Tablet Footer -->
+  <footer class="foot1">
+    <div class="pc6">
+      <div id="fw1">
+        <p id="w20">TheElect Solutions</p>
+        <p>
+          Architectural Precision in Digital <br>Engineering . We deliver high-end
+          tech <br>solutions for the next generation of <br>innovators.
+        </p>
+      </div>
 
+      <div>
+        <ul id="ul2">
+          <li id="w21">SOLUTIONS</li>
+          <li class="footer-link">Automation</li>
+          <li class="footer-link">Integration</li>
+          <li class="footer-link">Card Monitoring</li>
+          <li class="footer-link">Consultation</li>
+        </ul>
+      </div>
 
+      <div>
+        <ul id="ul2">
+          <li id="w21">COMPANY</li>
+          <li class="footer-link">About Us</li>
+          <li class="footer-link">Privacy Policy</li>
+          <li class="footer-link">Terms of Services</li>
+          <li class="footer-link">Support</li>
+        </ul>
+      </div>
 
+      <div class="noway">
+        <ul id="ul2">
+          <li id="w21">GLOBAL OFFICES</li>
+          <li class="footer-link">12 Tech District, Innovation Ave</li>
+          <li class="footer-link">Silicon Plaza, SP 5050</li>
+          <li class="footer-link">United Kingdom</li>
+          <li id="w22">+44 (0) 20 7949 0958</li>
+        </ul>
+      </div>
+    </div>
 
+    <div id="lo1" class="social-icons">
+      <img src="assests/Icon (5).png" alt="share">
+      <img src="assests/Icon (4).png" alt="@">
+    </div>
 
+    <div id="w23" class="footer-divider">
+      ...............................................................................................................................................................
+      .................................................................................................................
+      ................................................................................................
+    </div>
 
+    <div id="w24">© 2026 THEOZEBOARD TODO-LIST. ARCHITECTURAL PRECISION IN DIGITAL ENGINEERING.</div>
+  </footer>
 
+  <!-- Mobile Footer -->
+  <footer class="foot1 footer-mobile">
+    <div class="pc6">
+      <div id="fw1">
+        <p id="w20">TheOZE Board</p>
+        <p class="text-xs">
+          Architectural Precision in Digital Engineering . We deliver high-end
+          tech solutions for the next generation of innovators.
+        </p>
+      </div>
 
+      <div class="text-xs">
+        <ul id="ul2">
+          <li id="w21">SOLUTIONS</li>
+          <li class="footer-link">Automation</li>
+          <li class="footer-link">Integration</li>
+          <li class="footer-link">Card Monitoring</li>
+          <li class="footer-link">Consultation</li>
+        </ul>
+      </div>
 
+      <div id="lo1" class="social-icons flex-gap">
+        <img src="assests/Icon (5).png" alt="share">
+        <img src="assests/Icon (4).png" alt="@">
+      </div>
 
+      <div id="w23" class="footer-divider">
+        ................................................................................................
+      </div>
 
- <footer class="foot1 hidden md:block">
-
-            <div class="pc6">
-                <div id="fw1">
-                    <p id="w20">TheElect Solutions</p>
-                    <p>
-                        Architectural Precision in Digital <br>Engineering . We deliver hight-end
-                        tech <br>solutions for the next generation of <br>innovators.
-                    </p>
-
-                </div>
-
-
-                <div>
-                    <ul id="ul2">
-                        <li id="w21">SOLUTIONS</li>
-                        <li style="font-size: small;">Automation</li>
-                        <li style="font-size: small;">Integration</li>
-                        <li style="font-size: small;">Card Monitoring</li>
-                        <li style="font-size: small;">Consultion</li>
-                    </ul>
-                </div>
-
-
-
-
-
-                <div>
-                    <ul id="ul2">
-                        <li id="w21">COMPANY</li>
-                        <li style="font-size: small;">About Us</li>
-                        <li style="font-size: small;">Privacy Policy</li>
-                        <li style="font-size: small;">Terms of Services</li>
-                        <li style="font-size: small;">Support</li>
-                    </ul>
-                </div>
-
-
-
-                <div>
-                    <ul id="ul2">
-                        <li id="w21">GLOBAL OFFICES</li>
-                        <li style="font-size: small;">12 Tech District, Innovation Ave</li>
-                        <li style="font-size: small;">Silicon Plaza, SP 5050</li>
-                        <li style="font-size: small;">United Kingdom</li>
-                        <li id="w22">+44 (0) 20 7949 0958</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div id="lo1">
-                <img src="assests/Icon (5).png" alt=" share">
-                <img src="assests/Icon (4).png" alt="@">
-            </div>
-
-
-            <div id="w23">
-                ...............................................................................................................................................................
-                .................................................................................................................
-                ................................................................................................
-            </div>
-
-            <div id="w24">© 2026 THEOZEBOARD TODO-LIST. ARCHITECTURAL PRECISION IN DIGITAL ENGINEERING.</div>
-        </footer>
-
-        </div>
-    </section>
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
- <footer class="foot1  md:hidden">
-
-            <div class="pc6">
-                <div id="fw1">
-                    <p id="w20">TheOZE Board</p>
-                    <p class="text-xs">
-                        Architectural Precision in Digital Engineering . We deliver hight-end
-                        tech solutions for the next generation of innovators.
-                    </p>
-
-                </div>
-
-
-                <div class="text-xs">
-                    <ul id="ul2">
-                        <li id="w21">SOLUTIONS</li>
-                        <li style="font-size: small;">Automation</li>
-                        <li style="font-size: small;">Integration</li>
-                        <li style="font-size: small;">Card Monitoring</li>
-                        <li style="font-size: small;">Consultation</li>
-                    </ul>
-                </div>
-
-
-                 <div id="lo1" class="flex gap-3">
-                <img src="assests/Icon (5).png" alt=" share">
-                <img src="assests/Icon (4).png" alt="@">
-            </div>
-
-              
-              
-                <div id="w23">
-                ................................................................................................
-            </div>
-
-            <div id="w24">© 2026 THEOZEBOARD TODO-LIST. ARCHITECTURAL PRECISION IN DIGITAL ENGINEERING.</div>
-
-
-
-              </footer>
-
+      <div id="w24">© 2026 THEOZEBOARD TODO-LIST. ARCHITECTURAL PRECISION IN DIGITAL ENGINEERING.</div>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>
