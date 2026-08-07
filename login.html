@@ -118,6 +118,33 @@
     </div>
   </main>
 
+
+
+  <script>
+  (function() {
+    const savedData = localStorage.getItem("oze_board_user");
+    if (savedData) {
+      try {
+        const user = JSON.parse(savedData);
+        if (user && user.name) {
+          // Wait for DOM to load if not ready yet
+          document.addEventListener("DOMContentLoaded", () => {
+            const nameTarget = document.getElementById("user-display-name");
+            if (nameTarget) {
+              nameTarget.textContent = user.name;
+            }
+          });
+        }
+      } catch (e) {
+        console.error("Error reading user data from LocalStorage", e);
+      }
+    }
+  })();
+</script>
+
+
+
+
   <!-- Desktop & Tablet Footer -->
   <footer class="foot1">
     <div class="pc6">

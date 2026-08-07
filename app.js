@@ -2,6 +2,16 @@
 // OZE BOARD - CENTRAL APP SCRIPT (Auth & Dashboard Control)
 // ==========================================================================
 
+// 1. Declare key and retrieve savedUser at the top level of app.js
+const AUTH_KEY = "oze_board_user";
+let savedUser = null;
+
+try {
+  savedUser = JSON.parse(localStorage.getItem(AUTH_KEY));
+} catch (e) {
+  console.error("Error parsing user from localStorage:", e);
+}
+
 // State Storage Keys
 const TASKS_STORAGE_KEY = "oze_board_tasks_data";
 
@@ -131,7 +141,6 @@ function getBoardStatistics() {
 // RENDER & UI UPDATER FUNCTIONS
 // ==========================================================================
 
-
 /**
  * Calculates due date status: "overdue", "due-soon", or "on-track"
  */
@@ -204,11 +213,6 @@ function createTaskCardHTML(task) {
   `;
 }
 
-
-
-
-
-
 /**
  * Checks for overdue or upcoming tasks and triggers a toast notification
  */
@@ -261,16 +265,6 @@ function showToastNotification(message) {
   }, 6000);
 }
 
-
-
-
-
-
-
-
-
-
-
 /**
  * Renders simple Calendar/Agenda View inside a designated view container
  */
@@ -311,12 +305,6 @@ function renderCalendarView() {
   html += `</div>`;
   calendarContainer.innerHTML = html;
 }
-
-
-
-
-
-
 
 // ==========================================================================
 // FORM & MODAL CRUD HELPERS
@@ -395,9 +383,6 @@ function getStatusFromColumnId(columnId) {
   if (columnId === "list-completed") return "completed";
   return "todo";
 }
-
-
-
 
 /**
  * Attaches HTML5 Drag & Drop and Touch Drag-and-Drop event listeners directly to rendered cards and columns
@@ -513,11 +498,6 @@ function attachDragAndDropListeners() {
   });
 }
 
-
-
-
-
-
 /**
  * Renders filtered tasks into their respective column containers and updates stats
  */
@@ -581,33 +561,25 @@ function renderBoard() {
   // Attach Drag & Drop listeners to currently visible cards
   attachDragAndDropListeners();
 
-
   // updating notification
   updateNotificationCenter();
 }
-
-
-
-
-
-
-
-
-
-const AUTH_KEY = "oze_board_user";
 
 document.addEventListener("DOMContentLoaded", () => {
   // Initialize state engine, render board tasks, and enable drag-and-drop
   loadTasksState();
   renderBoard();
 
-  // Retrieve existing user registration & active session
-  const savedUser = JSON.parse(localStorage.getItem(AUTH_KEY));
+  // Always read latest user registration & active session directly from localStorage
+  try {
+    savedUser = JSON.parse(localStorage.getItem(AUTH_KEY));
+  } catch (e) {
+    console.error("Error reading savedUser inside DOMContentLoaded:", e);
+  }
 
   // Detect DOM elements
   const signupForm = document.getElementById("signup-form");
   const loginForm = document.getElementById("login-form");
-  const userDisplayName = document.getElementById("user-display-name");
 
   // ------------------------------------------------------------------------
   // 1. SIGN UP FORM LOGIC
@@ -639,11 +611,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  
-
-  
-
-// ------------------------------------------------------------------------
+  // ------------------------------------------------------------------------
   // 2. SIGN IN (WELCOME) FORM LOGIC
   // ------------------------------------------------------------------------
   if (loginForm) {
@@ -708,22 +676,20 @@ document.addEventListener("DOMContentLoaded", () => {
     return; // Stop execution if running on login page
   }
 
-
-
-
-
-
   // ------------------------------------------------------------------------
   // 3. DASHBOARD PAGE LOGIC (index.html)
   // ------------------------------------------------------------------------
+  const userDisplayName = document.getElementById("user-display-name");
+
+  // Check if we are on index.html (dashboard page)
   if (userDisplayName) {
-    // Auth Guard: Direct user to sign in if no valid active session exists
-    if (!savedUser || !savedUser.name) {
+    // Auth Guard: Redirect if no user or no loggedInAt timestamp
+    if (!savedUser || !savedUser.name || !savedUser.loggedInAt) {
       window.location.href = "login.html";
       return;
     }
 
-    // Display logged-in user's name on dashboard header
+    // Set user's name on dashboard
     userDisplayName.textContent = savedUser.name;
 
     // Clear All Tasks Handler
@@ -932,14 +898,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (searchInput) searchInput.addEventListener("input", () => renderBoard());
     if (priorityFilter) priorityFilter.addEventListener("change", () => renderBoard());
+
+    if (savedUser && savedUser.name) {
+      console.log(`Oze Board active for user: ${savedUser.name}`);
+    }
   }
 });
-
-    console.log(`Oze Board active for user: ${savedUser.name}`);
-
-
-
-
 
 // State Key for Notification Read Status
 const NOTIF_READ_KEY = "oze_board_notif_seen_hash";
@@ -1027,11 +991,6 @@ function markNotificationsAsSeen() {
   localStorage.setItem(NOTIF_READ_KEY, urgentTaskIds);
 }
 
-
-
-
-
-
 /**
  * Converts a File object to a Base64 string for storage
  */
@@ -1043,15 +1002,6 @@ function fileToBase64(file) {
     reader.onerror = (error) => reject(error);
   });
 }
-
-
-
-
-
-
-
-
-
 
 // Nav bar responsiveness
 document.addEventListener("DOMContentLoaded", () => {

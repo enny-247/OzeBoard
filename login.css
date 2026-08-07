@@ -723,6 +723,24 @@ flex-direction: column;
     margin-top: 1.5rem;
     font-size: 10px;
   }
+
+
+  .submit-btn1 {
+  border-radius: 0.75rem;
+  background-color: #2563eb;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+  transition: background-color 0.2s ease;
+  margin-top: 1rem;
+  align-self: center;
+  width:10rem;
+  margin-left: -10px;
+}
 }
 
 
@@ -737,4 +755,5 @@ flex-direction: column;
     margin-top: 6rem;
     margin-bottom: 2rem;
   }
+
 }
