@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oze Board — Modern Visual Kanban & Project Workspace</title>
+<link rel="stylesheet" href="feature.css">
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  
+</head>
+<body>
+
+
+  <!-- ========================================================================
+       NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#features" class="brand" data-page="features">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05131D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+            <line x1="15" y1="3" x2="15" y2="15"></line>
+          </svg>
+        </span>
+        <span>Oze Board</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-page="features">Features</button>
+        <button class="nav-btn" data-page="solutions">Solutions</button>
+        <button class="nav-btn" data-page="plans">Plans</button>
+        <button class="nav-btn" data-page="pricing">Pricing</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" data-page="plans" style="color: white">Compare Plans</button>
+        <button class="btn btn-primary" onclick="openPlanModal('Pro', '₦4,500 / month')">Get Started</button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         PAGE 1: FEATURES
+         ====================================================================== -->
+    <section id="page-features" class="page-view active">
+      <div class="container">
+        <div class="page-hero">
+          <span class="badge-pill">Visual Kanban Engine</span>
+          <h1 class="page-title">Everything your team needs to move work from <span class="text-gradient">To-Do to Done</span></h1>
+          <p class="page-subtitle">Oze Board combines intuitive drag-and-drop columns, smart Nigerian Naira workspace billing, offline-resilient sync, and real-time collaboration in one fast workspace.</p>
+          <div style="display:flex; gap:0.85rem; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" data-page="pricing">View Pricing in Naira (₦)</button>
+            <button class="btn btn-outline" data-page="solutions">Explore Team Solutions</button>
+          </div>
+        </div>
+
+        <!-- Core Features Grid -->
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Fluid Drag-and-Drop Boards</h3>
+            <p>Organize tasks across customizable swimlanes and columns with instant reordering, WIP limits, and zero-latency card transitions.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🤝</div>
+            <h3>Real-Time Team Collaboration</h3>
+            <p>Assign teammates, mention colleagues in threaded card comments, and watch board updates appear live across every device.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⏰</div>
+            <h3>Automated Due-Date Alerts</h3>
+            <p>Never miss a sprint deadline with smart WhatsApp, email, and in-app reminders triggered automatically before tasks become overdue.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Calendar & Timeline Views</h3>
+            <p>Switch seamlessly between Kanban columns, monthly deadline calendars, and project milestone timelines with a single click.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🏷️</div>
+            <h3>Custom Labels & Priority Filters</h3>
+            <p>Tag cards by urgency, department, or sprint cycle and filter large boards instantly to focus only on high-impact deliverables.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📶</div>
+            <h3>Offline-Ready Local Sync</h3>
+            <p>Keep moving tasks even during unstable internet connections—Oze Board caches changes locally and syncs automatically once back online.</p>
+          </article>
+        </div>
+
+        <!-- Interactive Live Mini Kanban Demo -->
+        <div class="demo-wrapper">
+          <div class="demo-header">
+            <div>
+              <h2 style="font-family:var(--font-display); font-size:1.4rem;">Try Oze Board Live Preview</h2>
+              <p style="color:var(--text-secondary); font-size:0.9rem;">Add a task below or move existing cards across stages.</p>
+            </div>
+            <form class="demo-add-form" id="demoTaskForm">
+              <input type="text" id="demoTaskInput" class="demo-input" placeholder="Enter new task title..." required />
+              <select id="demoPriorityInput" class="demo-select">
+                <option value="high">High Priority</option>
+                <option value="med" selected>Medium Priority</option>
+                <option value="low">Low Priority</option>
+              </select>
+              <button type="submit" class="btn btn-primary">+ Add Card</button>
+            </form>
+          </div>
+
+          <div class="kanban-board-demo" id="kanbanDemoBoard">
+            <!-- Columns rendered dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 2: SOLUTIONS
+         ====================================================================== -->
+    <section id="page-solutions" class="page-view">
+      <div class="container">
+        <div class="page-hero">
+          <span class="badge-pill">Tailored Workflows</span>
+          <h1 class="page-title">Built for every team, <span class="text-gradient">project & industry</span></h1>
+          <p class="page-subtitle">Whether you are shipping production software in Lagos, coordinating university research in Ogbomoso, or managing client campaigns, Oze Board adapts to your workflow.</p>
+        </div>
+
+        <div class="solution-tabs" role="tablist">
+          <button class="sol-tab-btn active" data-solution="engineering">Software & Engineering</button>
+          <button class="sol-tab-btn" data-solution="academic">Academic & Research</button>
+          <button class="sol-tab-btn" data-solution="agencies">Freelancers & Agencies</button>
+          <button class="sol-tab-btn" data-solution="events">Event & Student Organizers</button>
+        </div>
+
+        <div class="solution-showcase" id="solutionShowcase">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 3: PLANS
+         ====================================================================== -->
+    <section id="page-plans" class="page-view">
+      <div class="container">
+        <div class="page-hero">
+          <span class="badge-pill">Workspace Tiers</span>
+          <h1 class="page-title">Compare Oze Board <span class="text-gradient">Plans & Capabilities</span></h1>
+          <p class="page-subtitle">Explore exact workspace quotas, team collaboration limits, storage allowances, and security controls across all four Oze Board editions.</p>
+        </div>
+
+        <div class="plans-overview-grid">
+          <div class="plan-summary-card">
+            <h3>Starter</h3>
+            <span class="plan-target">Best for Individuals & Small Groups</span>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">Essential Kanban boards, checklists, and up to 5 members to organize personal tasks or early projects at zero cost.</p>
+          </div>
+          <div class="plan-summary-card">
+            <h3>Pro</h3>
+            <span class="plan-target">Best for Growing Teams & Startups</span>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">Unlimited boards, Calendar & Timeline views, automated reminders, and 5GB file storage for fast-moving teams.</p>
+          </div>
+          <div class="plan-summary-card">
+            <h3>Business</h3>
+            <span class="plan-target">Best for Scaling Organizations</span>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">Unlimited members, workflow automations, role-based permissions, velocity analytics, and API integrations.</p>
+          </div>
+          <div class="plan-summary-card">
+            <h3>Enterprise</h3>
+            <span class="plan-target">Best for Large Institutions</span>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">Dedicated infrastructure, SAML SSO, unlimited storage, custom onboarding, and 99.9% SLA support.</p>
+          </div>
+        </div>
+
+        <div class="matrix-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Feature & Capability</th>
+                <th>Starter (Free)</th>
+                <th>Pro</th>
+                <th>Business</th>
+                <th>Enterprise</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Active Kanban Boards</strong></td>
+                <td>Up to 3 boards</td>
+                <td>Unlimited</td>
+                <td>Unlimited</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <td><strong>Team Members</strong></td>
+                <td>Up to 5 members</td>
+                <td>Up to 15 members</td>
+                <td>Unlimited</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <td><strong>File Attachment Storage</strong></td>
+                <td>50 MB total</td>
+                <td>5 GB cloud storage</td>
+                <td>50 GB cloud storage</td>
+                <td>Unlimited storage</td>
+              </tr>
+              <tr>
+                <td><strong>Calendar & Timeline Views</strong></td>
+                <td><span class="no-mark">—</span></td>
+                <td><span class="yes-mark">✓ Included</span></td>
+                <td><span class="yes-mark">✓ Included</span></td>
+                <td><span class="yes-mark">✓ Included</span></td>
+              </tr>
+              <tr>
+                <td><strong>Automated Due-Date Alerts</strong></td>
+                <td>Basic in-app</td>
+                <td>Email & In-App</td>
+                <td>Email, In-App & Webhooks</td>
+                <td>Custom Multi-Channel</td>
+              </tr>
+              <tr>
+                <td><strong>Workflow Automations</strong></td>
+                <td><span class="no-mark">—</span></td>
+                <td>50 runs / month</td>
+                <td>2,500 runs / month</td>
+                <td>Unlimited runs</td>
+              </tr>
+              <tr>
+                <td><strong>Role-Based Access Control (RBAC)</strong></td>
+                <td><span class="no-mark">—</span></td>
+                <td><span class="no-mark">—</span></td>
+                <td><span class="yes-mark">✓ Granular Roles</span></td>
+                <td><span class="yes-mark">✓ Custom Policies + SSO</span></td>
+              </tr>
+              <tr>
+                <td><strong>Team Velocity & Analytics</strong></td>
+                <td><span class="no-mark">—</span></td>
+                <td>Board Summary</td>
+                <td>Full Sprint & Team Reports</td>
+                <td>Executive BI Exports</td>
+              </tr>
+              <tr>
+                <td><strong>Customer Support</strong></td>
+                <td>Community Docs</td>
+                <td>Priority Email (24h)</td>
+                <td>Live Chat & Priority Support</td>
+                <td>24/7 Dedicated Manager</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="text-align:center; margin-top:2.5rem;">
+          <button class="btn btn-primary" data-page="pricing">See Naira (₦) Pricing & Subscribe →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 4: PRICING (IN NIGERIAN NAIRA ₦)
+         ====================================================================== -->
+    <section id="page-pricing" class="page-view">
+      <div class="container">
+        <div class="page-hero">
+          <span class="badge-pill">Transparent Local Pricing (NGN ₦)</span>
+          <h1 class="page-title">Simple, predictable pricing in <span class="text-gradient">Nigerian Naira</span></h1>
+          <p class="page-subtitle">Pay seamlessly with Nigerian debit cards, bank transfer, or USSD via Paystack & Flutterwave. Switch plans or cancel anytime.</p>
+
+          <!-- Billing Cycle Toggle -->
+          <div class="billing-toggle-wrap">
+            <span class="toggle-label active" id="monthlyLabel">Monthly Billing</span>
+            <div class="switch" id="billingSwitch" role="switch" aria-checked="false" tabindex="0">
+              <div class="switch-knob"></div>
+            </div>
+            <span class="toggle-label" id="annualLabel">Annual Billing</span>
+            <span class="save-badge">Save 20%</span>
+          </div>
+        </div>
+
+        <!-- 4 Pricing Cards in Naira -->
+        <div class="pricing-grid">
+          <!-- STARTER PLAN -->
+          <div class="price-card">
+            <div>
+              <h3 class="plan-name">Starter</h3>
+              <p class="plan-desc">For solo creators, students, and small side projects getting organized.</p>
+              <div class="price-amount">
+                <span>₦0</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <div class="billing-note">Free forever — no card required</div>
+              <div class="price-divider"></div>
+              <ul class="plan-features-list">
+                <li><span class="check-circle">✓</span> Up to 3 active Kanban boards</li>
+                <li><span class="check-circle">✓</span> Up to 5 team collaborators</li>
+                <li><span class="check-circle">✓</span> Unlimited cards & sub-task checklists</li>
+                <li><span class="check-circle">✓</span> 50MB file attachment storage</li>
+                <li><span class="check-circle">✓</span> Offline-ready browser local sync</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="openPlanModal('Starter', '₦0 / month')">Start Free Workspace</button>
+          </div>
+
+          <!-- PRO PLAN (POPULAR) -->
+          <div class="price-card popular">
+            <span class="popular-ribbon">Most Popular</span>
+            <div>
+              <h3 class="plan-name">Pro</h3>
+              <p class="plan-desc">For growing teams needing Calendar views, reminders, and unlimited boards.</p>
+              <div class="price-amount">
+                <span class="dynamic-price" data-monthly="₦4,500" data-annual="₦3,600">₦4,500</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <div class="billing-note dynamic-note" data-monthly="Billed monthly in Naira" data-annual="₦43,200 billed annually (Save ₦10,800)">Billed monthly in Naira</div>
+              <div class="price-divider"></div>
+              <ul class="plan-features-list">
+                <li><span class="check-circle">✓</span> <strong>Unlimited</strong> Kanban boards & templates</li>
+                <li><span class="check-circle">✓</span> Up to 15 team members</li>
+                <li><span class="check-circle">✓</span> Calendar & Timeline project views</li>
+                <li><span class="check-circle">✓</span> Automated due-date email alerts</li>
+                <li><span class="check-circle">✓</span> Custom labels, tags & priority filters</li>
+                <li><span class="check-circle">✓</span> 5GB cloud attachment storage</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" data-plan-btn="Pro" onclick="selectDynamicPlan('Pro')">Choose Pro Plan</button>
+          </div>
+
+          <!-- BUSINESS PLAN -->
+          <div class="price-card">
+            <div>
+              <h3 class="plan-name">Business</h3>
+              <p class="plan-desc">For established companies managing multiple departments and automations.</p>
+              <div class="price-amount">
+                <span class="dynamic-price" data-monthly="₦12,000" data-annual="₦9,600">₦12,000</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <div class="billing-note dynamic-note" data-monthly="Billed monthly in Naira" data-annual="₦115,200 billed annually (Save ₦28,800)">Billed monthly in Naira</div>
+              <div class="price-divider"></div>
+              <ul class="plan-features-list">
+                <li><span class="check-circle">✓</span> Everything in Pro, plus:</li>
+                <li><span class="check-circle">✓</span> <strong>Unlimited</strong> team members</li>
+                <li><span class="check-circle">✓</span> 2,500 workflow automation runs/mo</li>
+                <li><span class="check-circle">✓</span> Role-based permissions & private boards</li>
+                <li><span class="check-circle">✓</span> Team velocity & productivity analytics</li>
+                <li><span class="check-circle">✓</span> 50GB cloud storage + API & Webhooks</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" data-plan-btn="Business" onclick="selectDynamicPlan('Business')">Choose Business Plan</button>
+          </div>
+
+          <!-- ENTERPRISE PLAN -->
+          <div class="price-card">
+            <div>
+              <h3 class="plan-name">Enterprise</h3>
+              <p class="plan-desc">For universities, banks, and large organizations requiring custom SLAs.</p>
+              <div class="price-amount">
+                <span class="dynamic-price" data-monthly="₦35,000+" data-annual="₦28,000+">₦35,000+</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <div class="billing-note dynamic-note" data-monthly="Custom invoice or annual contract" data-annual="20% discount on annual institutional billing">Custom invoice or annual contract</div>
+              <div class="price-divider"></div>
+              <ul class="plan-features-list">
+                <li><span class="check-circle">✓</span> Everything in Business, plus:</li>
+                <li><span class="check-circle">✓</span> Dedicated workspace server instance</li>
+                <li><span class="check-circle">✓</span> SAML SSO & enterprise audit logs</li>
+                <li><span class="check-circle">✓</span> Unlimited cloud attachment storage</li>
+                <li><span class="check-circle">✓</span> 99.9% uptime SLA guarantee</li>
+                <li><span class="check-circle">✓</span> 24/7 dedicated account manager</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="openPlanModal('Enterprise', 'Custom Naira Quote (from ₦28,000/mo)')">Contact Sales</button>
+          </div>
+        </div>
+
+        <!-- Pricing FAQ Accordion -->
+        <div class="faq-section">
+          <h2 id="fre">Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How can we pay for Oze Board in Nigerian Naira (₦)?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              We accept all Nigerian Verve, Mastercard, and Visa debit/credit cards, instant bank transfers, and USSD payments powered by Paystack and Flutterwave—with zero foreign exchange conversion fees.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Can I upgrade or downgrade my Oze Board plan anytime?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Yes! You can upgrade from Starter to Pro or Business immediately. Any unused balance on your current billing cycle is automatically prorated toward your new plan.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Do you offer discounts for Nigerian students and universities?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. Verified students and academic research groups with a valid institutional email (.edu.ng) receive 50% off Oze Board Pro for up to 12 months.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       CHECKOUT / WORKSPACE CREATION MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="planModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge-pill" style="margin-bottom:0;" id="modalPlanBadge">Pro Plan</span>
+        <button onclick="closePlanModal()" style="color:var(--text-secondary); font-size:1.35rem;" aria-label="Close modal">&times;</button>
+      </div>
+      <h3 id="modalTitle" style="font-family:var(--font-display); font-size:1.45rem; margin-top:0.85rem;">Create your Oze Board Workspace</h3>
+      <p id="modalPriceSummary" style="color:var(--accent-teal); font-weight:600; font-size:0.95rem; margin-top:0.25rem;">₦4,500 / month</p>
+
+      <form class="modal-form" id="workspaceForm">
+        <input type="text" id="workspaceName" placeholder="Workspace / Team Name (e.g., Oze Tech Studio)" style="color: black;" required />
+        <input type="email" id="workspaceEmail" placeholder="Work or Institutional Email" style="color: black;" required />
+        <button type="submit" class="btn btn-primary" style="width:100%;">Launch Workspace Now</button>
+      </form>
+      <div id="modalFeedback" style="margin-top:1rem; font-size:0.9rem; color:var(--accent-teal); display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand" style="font-size:1.1rem;">
+        <span class="brand-icon" style="width:30px; height:30px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#05131D" stroke-width="2.5">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+        </span>
+        <span>Oze Board</span>
+      </div>
+      <p>© 2026 Oze Board Technologies. Built for high-velocity teams across Nigeria & beyond.</p>
+      <div style="display:flex; gap:1.25rem;">
+        <a href="#features" data-page="features">Features</a>
+        <a href="#solutions" data-page="solutions">Solutions</a>
+        <a href="#plans" data-page="plans">Plans</a>
+        <a href="#pricing" data-page="pricing">Pricing</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <script>
+
+
+ const navButtons = document.querySelectorAll('[data-page]');
+  const pageViews = document.querySelectorAll('.page-view');
+    const navLinksContainer = document.getElementById('navLinks');
+    const mobileToggle = document.getElementById('mobileToggle');
+
+    function switchPage(pageId) {
+      pageViews.forEach(view => {
+        view.classList.toggle('active', view.id === `page-${pageId}`);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+
+      navLinksContainer.classList.remove('mobile-open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = btn.dataset.page;
+        if (target) switchPage(target);
+      });
+    });
+
+    mobileToggle.addEventListener('click', () => {
+      navLinksContainer.classList.toggle('mobile-open');
+    });
+
+    // 2. INTERACTIVE LIVE KANBAN DEMO (FEATURES PAGE)
+    let demoTasks = [
+      { id: 1, title: 'Design Paystack Naira checkout flow', priority: 'high', status: 'todo' },
+      { id: 2, title: 'Implement drag-and-drop card animations', priority: 'med', status: 'progress' },
+      { id: 3, title: 'Publish Oze Board v2.4 release notes', priority: 'low', status: 'done' }
+    ];
+
+    const columnsConfig = [
+      { key: 'todo', label: '📌 To Do' },
+      { key: 'progress', label: '⚡ In Progress' },
+      { key: 'done', label: '✅ Completed' }
+    ];
+
+    function renderKanbanDemo() {
+      const boardEl = document.getElementById('kanbanDemoBoard');
+      boardEl.innerHTML = '';
+
+      columnsConfig.forEach(col => {
+        const colTasks = demoTasks.filter(t => t.status === col.key);
+        const colDiv = document.createElement('div');
+        colDiv.className = 'kanban-col';
+
+        colDiv.innerHTML = `
+          <div class="kanban-col-header">
+            <span>${col.label}</span>
+            <span class="col-count">${colTasks.length}</span>
+          </div>
+        `;
+
+        colTasks.forEach(task => {
+          const tagClass = task.priority === 'high' ? 'tag-high' : task.priority === 'med' ? 'tag-med' : 'tag-low';
+          const tagText = task.priority === 'high' ? 'High Priority' : task.priority === 'med' ? 'Medium' : 'Low';
+
+          const card = document.createElement('div');
+          card.className = 'kanban-task';
+          card.innerHTML = `
+            <span class="task-tag ${tagClass}">${tagText}</span>
+            <div style="font-weight:600; font-size:0.93rem;">${task.title}</div>
+            <div class="task-actions">
+              ${col.key !== 'todo' ? `<button class="task-move-btn" onclick="moveDemoTask(${task.id}, 'todo')">← To Do</button>` : ''}
+              ${col.key !== 'progress' ? `<button class="task-move-btn" onclick="moveDemoTask(${task.id}, 'progress')">In Progress</button>` : ''}
+              ${col.key !== 'done' ? `<button class="task-move-btn" onclick="moveDemoTask(${task.id}, 'done')">Done ✓</button>` : ''}
+            </div>
+          `;
+          colDiv.appendChild(card);
+        });
+
+        boardEl.appendChild(colDiv);
+      });
+    }
+
+    window.moveDemoTask = function(id, newStatus) {
+      demoTasks = demoTasks.map(t => t.id === id ? { ...t, status: newStatus } : t);
+      renderKanbanDemo();
+    };
+
+    document.getElementById('demoTaskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('demoTaskInput');
+      const priority = document.getElementById('demoPriorityInput').value;
+      if (!input.value.trim()) return;
+
+      demoTasks.unshift({
+        id: Date.now(),
+        title: input.value.trim(),
+        priority,
+        status: 'todo'
+      });
+      input.value = '';
+      renderKanbanDemo();
+    });
+
+    renderKanbanDemo();
+
+    // 3. SOLUTIONS PAGE DYNAMIC TABS
+    const solutionsData = {
+      engineering: {
+        badge: 'Agile Product & Dev Teams',
+        title: 'Ship clean code faster with visual sprint boards',
+        desc: 'Track feature backlogs, pull request reviews, QA testing, and production deployments in one unified engineering workspace.',
+        benefits: [
+          'Dedicated Backlog, In-Dev, Code Review, and Deployed swimlanes',
+          'Priority bug tagging with instant assignee notifications',
+          'Sprint velocity insights to prevent developer burnout'
+        ],
+        lanes: [
+          { stage: 'Sprint Backlog (6)', item: 'Refactor REST API authentication middleware' },
+          { stage: 'Code Review (3)', item: 'Optimize mobile Kanban touch gestures' },
+          { stage: 'Deployed to Production (14)', item: 'Naira billing webhook verification' }
+        ]
+      },
+      academic: {
+        badge: 'Universities & Research Labs',
+        title: 'Organize thesis chapters, lab experiments & grant milestones',
+        desc: 'Keep supervisors, co-authors, and student researchers aligned from literature review to journal submission.',
+        benefits: [
+          'Track Literature Review, Data Collection, Drafting, and Peer Review stages',
+          'Attach datasets, PDFs, and supervisor feedback directly to task cards',
+          'Automated submission deadline countdowns'
+        ],
+        lanes: [
+          { stage: 'Literature Review (4)', item: 'Synthesize 2025–2026 renewable microgrid papers' },
+          { stage: 'Field Data Analysis (2)', item: 'Clean Ogbomoso solar irradiance dataset' },
+          { stage: 'Supervisor Approved (5)', item: 'Chapter 3 Methodology & Instrumentation' }
+        ]
+      },
+      agencies: {
+        badge: 'Creative Agencies & Consultants',
+        title: 'Deliver client campaigns on time without endless status calls',
+        desc: 'Give clients transparent visibility into deliverables while keeping internal creative drafts organized.',
+        benefits: [
+          'Separate boards per client account with granular access controls',
+          'Clear Brief, Design Draft, Client Review, and Approved stages',
+          'Calendar view for social media and campaign launch schedules'
+        ],
+        lanes: [
+          { stage: 'Creative Brief (3)', item: 'Q4 Fintech brand identity & motion kit' },
+          { stage: 'Client Review (2)', item: 'Landing page copy & UI wireframe deck' },
+          { stage: 'Approved & Live (9)', item: 'Paystack merchant onboarding video' }
+        ]
+      },
+      events: {
+        badge: 'Hackathons, Summits & Campus Events',
+        title: 'Coordinate logistics, speakers, and sponsors seamlessly',
+        desc: 'From venue permits to volunteer shifts, ensure every event committee stays synchronized down to the minute.',
+        benefits: [
+          'Real-time checklists for vendor payments, sound, and hospitality',
+          'Offline-ready mobile board access at event venues',
+          'Instant priority escalation for day-of logistics'
+        ],
+        lanes: [
+          { stage: 'Vendor & Logistics (5)', item: 'Confirm generator backup & stage lighting' },
+          { stage: 'Speaker Onboarding (4)', item: 'Collect keynote slides & travel itineraries' },
+          { stage: 'Confirmed Ready (11)', item: 'Attendee QR badge check-in system' }
+        ]
+      }
+    };
+
+    function renderSolution(key) {
+      const data = solutionsData[key];
+      const container = document.getElementById('solutionShowcase');
+      container.innerHTML = `
+        <div>
+          <span class="badge-pill">${data.badge}</span>
+          <h2 style="font-family:var(--font-display); font-size:1.85rem; line-height:1.22; margin-bottom:0.85rem;">${data.title}</h2>
+          <p style="color:var(--text-secondary);">${data.desc}</p>
+          <ul class="sol-benefits">
+            ${data.benefits.map(b => `<li><span class="check-circle">✓</span><span>${b}</span></li>`).join('')}
+          </ul>
+          <button class="btn btn-primary" onclick="switchPage('pricing')">Start with this Template</button>
+        </div>
+        <div class="sol-preview-card">
+          <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; color: black; margin-bottom:1rem; font-weight:700;">
+            Oze Board Template Preview
+          </div>
+          ${data.lanes.map(l => `
+            <div class="sol-lane">
+              <div style="font-size:0.78rem; color:var(--accent-teal); font-weight:700; margin-bottom:0.25rem;">${l.stage}</div>
+              <div style="font-size:0.93rem; font-weight:600; color: black">${l.item}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.sol-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sol-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSolution(btn.dataset.solution);
+      });
+    });
+
+    renderSolution('engineering');
+
+    // 4. PRICING PAGE: MONTHLY / ANNUAL NAIRA TOGGLE & FAQ
+    let isAnnual = false;
+    const billingSwitch = document.getElementById('billingSwitch');
+    const monthlyLabel = document.getElementById('monthlyLabel');
+    const annualLabel = document.getElementById('annualLabel');
+
+    function updateBillingDisplay() {
+      billingSwitch.classList.toggle('annual', isAnnual);
+      billingSwitch.setAttribute('aria-checked', String(isAnnual));
+      monthlyLabel.classList.toggle('active', !isAnnual);
+      annualLabel.classList.toggle('active', isAnnual);
+
+      document.querySelectorAll('.dynamic-price').forEach(el => {
+        el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly;
+      });
+
+      document.querySelectorAll('.dynamic-note').forEach(el => {
+        el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly;
+      });
+    }
+
+    billingSwitch.addEventListener('click', () => {
+      isAnnual = !isAnnual;
+      updateBillingDisplay();
+    });
+
+    billingSwitch.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        isAnnual = !isAnnual;
+        updateBillingDisplay();
+      }
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-question span:last-child').textContent = '+';
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          q.querySelector('span:last-child').textContent = '−';
+        }
+      });
+    });
+
+    // 5. MODAL WORKSPACE SELECTION
+    const planModal = document.getElementById('planModal');
+    const modalFeedback = document.getElementById('modalFeedback');
+
+    window.openPlanModal = function(planName, priceText) {
+      document.getElementById('modalPlanBadge').textContent = `${planName} Tier`;
+      document.getElementById('modalPriceSummary').textContent = priceText;
+      modalFeedback.style.display = 'none';
+      planModal.classList.add('open');
+    };
+
+    window.selectDynamicPlan = function(planName) {
+      if (planName === 'Pro') {
+        openPlanModal('Pro', isAnnual ? '₦3,600 / month (billed annually at ₦43,200)' : '₦4,500 / month');
+      } else if (planName === 'Business') {
+        openPlanModal('Business', isAnnual ? '₦9,600 / month (billed annually at ₦115,200)' : '₦12,000 / month');
+      }
+    };
+
+    window.closePlanModal = function() {
+      planModal.classList.remove('open');
+    };
+
+    planModal.addEventListener('click', (e) => {
+      if (e.target === planModal) closePlanModal();
+    });
+
+    document.getElementById('workspaceForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const wsName = document.getElementById('workspaceName').value.trim();
+      const wsEmail = document.getElementById('workspaceEmail').value.trim();
+      modalFeedback.textContent = `✓ Workspace "${wsName}" reserved! Activation link sent to ${wsEmail}.`;
+      modalFeedback.style.display = 'block';
+      e.target.reset();
+    });
+
+
+  </script>
+</body>
+</html>
